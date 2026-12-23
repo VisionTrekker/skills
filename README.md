@@ -13,24 +13,30 @@
 
 ## 安装
 
-把需要的 skill 目录复制到 agent 的 skills 目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/`。
+克隆仓库后运行安装脚本。它把各 skill 链接到 Claude Code（`~/.claude/skills/`）以及 Codex 和 Antigravity 桌面版共用的 `~/.agents/skills/`。
 
 Linux / macOS：
 
 ```bash
-mkdir -p ~/.agents/skills
-cp -r skills/paper-translation-explainer ~/.agents/skills/
+./install.sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-Copy-Item -Recurse -Force skills\paper-translation-explainer "$HOME\.agents\skills\"
+powershell -ExecutionPolicy Bypass -File install.ps1
 ```
+
+- 先预览改动：加 `--dry-run`（Windows 为 `-DryRun`）。
+- 遇到同名的已有目录，脚本只提示 `SKIP`，不会覆盖。比较内容并移走后重新运行即可。
+- 只适用于部分 agent 的 skill 登记在 [targets.txt](targets.txt)。
+
+安装后，`git pull` 就会更新已有 skill 的内容。新增、删除、重命名 skill 或修改 `targets.txt` 后，需要重新运行脚本。移动仓库目录会使链接失效，需手动删除旧链接再运行。
 
 ## 新增 skill
 
 1. 新建 `skills/<skill-name>/SKILL.md`，frontmatter 中的 `name` 与目录名一致，`description` 写清用途和触发场景。
 2. 在上面的列表中添加一行。
-3. 提交前确认没有密钥、内网地址或个人信息。
+3. 只适用于部分 agent 时，在 `targets.txt` 中登记。
+4. 重新运行安装脚本。
+5. 提交前按 [AGENTS.md](AGENTS.md) 检查。

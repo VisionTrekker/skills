@@ -23,6 +23,13 @@
 - 提交邮箱用 GitHub noreply 地址。它只配置在单个克隆内，新克隆后先用 `git config user.email` 核对。
 - 用户要求时才提交和推送；推送前先 `git fetch`，远程有新提交时用 rebase 整合。改写已推送的历史需要用户明确同意。
 
-## 与已安装副本的关系
+## 多 agent 兼容
 
-以本仓库为准。agent 的 skills 目录（如 `~/.agents/skills/`）中的是独立副本，不会自动同步：在副本上做的修改要先合回本仓库，再重新安装。
+skill 由 Claude Code、Codex 和 Antigravity 共用。
+
+- 正文描述要做的事，而不是某个 agent 专有的工具名或子代理。确实离不开专有能力，或某个 agent 加载后会出错时，在 `targets.txt` 登记范围并注明原因。
+- 新增、删除、重命名 skill 或修改 `targets.txt` 后，重新运行安装脚本（`install.sh` / `install.ps1`）。两个脚本的行为保持一致，改一个就同步改另一个。
+
+## 与已安装 skill 的关系
+
+安装脚本创建的是指向本仓库的链接，修改仓库文件会立即影响本机的 agent。若某个 skills 目录里是同名的独立副本（脚本报 `SKIP`），先比较差异，把有用的修改合回本仓库，再移走副本并重新安装。

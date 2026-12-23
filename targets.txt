@@ -1,0 +1,7 @@
+# 适用范围的例外清单。未列出的 skill 安装给所有 agent。
+# 格式：<skill 目录名> <范围>
+#   claude  仅 Claude Code（~/.claude/skills）
+#   agents  仅 Codex 和 Antigravity（共用 ~/.agents/skills，无法分开）
+
+# 负责把任务派给 Antigravity；Antigravity 自己加载会造成循环派发
+agy-delegate claude

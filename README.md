@@ -8,6 +8,7 @@
 | --- | --- |
 | [paper-translation-explainer](skills/paper-translation-explainer/SKILL.md) | 将英文论文或技术报告翻译为中文学术讲解 Markdown，保留公式、表格、引用和图件 |
 | [agy-delegate](skills/agy-delegate/SKILL.md) | 把编码实现任务派给 Antigravity CLI（agy），并由主会话验收 |
+| [windows-remote-ops](skills/windows-remote-ops/SKILL.md) | PowerShell 安全操作，Windows 与 Linux 之间的 SSH 命令和文件同步 |
 
 ## 安装
 

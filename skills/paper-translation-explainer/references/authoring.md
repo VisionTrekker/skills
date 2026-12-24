@@ -24,7 +24,7 @@ license: the paper's licence; write 未知 if unknown
 
 - Write headings as `## 1 引言 | Introduction`, with the original heading after the vertical bar. Use `##` for the paper's top-level sections and go down one level at a time.
 - Supported: paragraphs, single-level `-` and `1.` lists, tables, `**bold**`, `*italic*`, links, images, inline code and code blocks.
-- Inline formulas use `$...$`, display formulas `$$...$$`. Add `\tag{14}` where the paper numbers the formula, and nothing where it does not. Leave a blank line before and after a display formula. Write a vertical bar in a table as `\|`; in formulas use `\mid` or `\lVert`.
+- Inline formulas use `$...$`, display formulas `$$...$$`. Add `\tag{14}` where the paper numbers the formula, and nothing where it does not. Leave a blank line before and after a display formula. Write literal asterisks and dollar signs in text as `\*` and `\$`. Write a vertical bar in a table as `\|`; in formulas use `\mid` or `\lVert`.
 - “式（14）”, “图 2” and “表 IV” automatically become links with a preview.
 
 ## Blocks

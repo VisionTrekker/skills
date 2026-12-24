@@ -77,7 +77,7 @@ class Renderer:
                 self.terms[name] = i
         names = sorted(self.terms, key=len, reverse=True)
         self.term_re = re.compile("|".join(
-            (r"(?<![A-Za-z])%s(?![A-Za-z])" if re.match(r"^[\x00-\x7f]+$", t) else "%s") % re.escape(html.escape(t, False))
+            (r"(?<![A-Za-z0-9-])%s(?![A-Za-z0-9])" if re.match(r"^[\x00-\x7f]+$", t) else "%s") % re.escape(html.escape(t, False))
             for t in names)) if names else None
 
     # 公式和代码先换成占位符，避免被表格、强调语法拆坏
@@ -94,7 +94,8 @@ class Renderer:
             i = f' id="eq-{html.escape(tag[1])}"' if tag else ""
             return put(f'<div class="eq"{i}><span class="math" data-display="1">{html.escape(tex)}</span></div>')
         s = re.sub(r"(?s)\$\$(.+?)\$\$", display, s)
-        return re.sub(r"(?<![\\$])\$([^$\n]+?)(?<!\\)\$", lambda m: put(f'<span class="math">{html.escape(m[1])}</span>'), s)
+        s = re.sub(r"(?<![\\$])\$([^$\n]+?)(?<!\\)\$", lambda m: put(f'<span class="math">{html.escape(m[1])}</span>'), s)
+        return re.sub(r"\\([*$])", lambda m: put(m[1]), s)  # 转义的星号和美元符号
 
     def restore(self, s):
         while "\x00" in s:
@@ -130,9 +131,9 @@ class Renderer:
                 return f'<span class="term" tabindex="0" data-t="{i}"' + (f' data-l="{self.lessons[i]}"' if i in self.lessons else "") + f">{m[0]}</span>"
             s = self.term_re.sub(term, s)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-        s = re.sub(r"(?<![*\w])\*([^*\n]+)\*(?![*\w])", r"<em>\1</em>", s)
+        s = re.sub(r"(?<![*A-Za-z0-9])\*(?![\s*])([^*\n]+?)(?<!\s)\*(?![*A-Za-z0-9])", r"<em>\1</em>", s)
         s = re.sub(r"式\s?[（(](\d+[a-z]?)[)）]", r'<a class="ref" href="#eq-\1">\g<0></a>', s)
-        return re.sub(r"(图|表|算法)\s?([0-9IVX]+)(?![\w.])", r'<a class="ref" href="#ref-\1\2">\g<0></a>', s)
+        return re.sub(r"(图|表|算法)\s?(S?[0-9]+|[IVX]+)(?:[a-z]\d?)?(?![\w.])", r'<a class="ref" href="#ref-\1\2">\g<0></a>', s)
 
     def blocks(self, text, terms=True):
         return self.restore(self._blocks(self.protect(text), terms))
@@ -156,7 +157,8 @@ class Renderer:
                     errors.append("表格列数不一致：" + " | ".join(self.plain(c) for c in rows[0])[:60])
                 tr = lambda r, t: "<tr>" + "".join(f"<{t}>{il(c)}</{t}>" for c in r) + "</tr>"
                 body = rows[2:] if head else rows
-                out.append('<div class="scroll"><table>' + (f"<thead>{tr(rows[0], 'th')}</thead>" if head else "")
+                wide = len(rows[0]) > 6
+                out.append(('<p class="swipe">表格较宽，可左右滑动</p><div class="scroll wide">' if wide else '<div class="scroll">') + "<table>" + (f"<thead>{tr(rows[0], 'th')}</thead>" if head else "")
                            + "<tbody>" + "".join(tr(r, "td") for r in body) + "</tbody></table></div>")
             elif re.match(r"^\s*([-*]|\d+\.)\s+", l):
                 tag = "ol" if re.match(r"^\s*\d", l) else "ul"
@@ -255,7 +257,8 @@ def to_html(meta, items, base):
                 errors.append(f"第 {line} 行：pair 必须是“原文 --- 译文”两部分")
                 continue
             page = f"原文第 {html.escape(kv['p'])} 页" if "p" in kv else ""
-            out.append(f'<div class="pair" id="p{pid}"><div class="en" lang="en">{r.blocks(p[0], False)}</div>'
+            en = re.sub(r' id="eq-[^"]*"', "", r.blocks(p[0], False))  # 锚点只留在译文，原文栏可能是隐藏的
+            out.append(f'<div class="pair" id="p{pid}"><div class="en" lang="en">{en}</div>'
                        f'<div class="zh">{r.blocks(p[1])}</div><span class="pno" title="{page}">{pid}</span></div>')
         elif kind in CALLOUTS:
             out.append(f'<aside class="note {kind}"><p class="tag">{CALLOUTS[kind]}'
@@ -399,7 +402,7 @@ def check_content(items):
                 a, b = p[0].count("$$") // 2, p[1].count("$$") // 2
                 if a != b:
                     warns.append(f"第 {line} 行（段 {pid}）：原文 {a} 个独立公式，译文 {b} 个")
-        for m in re.finditer(r"(图|表)\s?([0-9]+|[IVX]+)(?![\w.])", body):
+        for m in re.finditer(r"(图|表)\s?(S?[0-9]+|[IVX]+)(?![\w.])", body):
             mentioned.setdefault(m[1] + m[2], line)
         if kind != "demo" and re.sub(r"(?s)```.*?```|`[^`\n]*`|\$\$.*?\$\$", "", body).replace(r"\$", "").count("$") % 2:
             errors.append(f"第 {line} 行：`{kind}` 块中 $ 不成对")

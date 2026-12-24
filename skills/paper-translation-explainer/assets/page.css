@@ -28,6 +28,7 @@ p{margin:.7rem 0}
 [data-notes=off] .note,[data-notes=off] .symbols{display:none}
 .symbols{font-size:.9em;margin-top:.8rem;margin-bottom:1rem}.symbols p{margin:0}summary{cursor:pointer;color:var(--acc)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.92em;line-height:1.55;margin:.6rem 0;font-variant-numeric:tabular-nums}th,td{padding:.4rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;white-space:nowrap}td p{margin:0}
+.wide table{font-size:.8em}.wide td{white-space:nowrap}.wide td,.wide th{padding:.35rem .55rem}.wide td:first-child,.wide th:first-child{position:sticky;left:0;background:var(--bg)}.swipe{font-size:.8em;color:var(--mut);margin:0}
 .eq{overflow-x:auto;overflow-y:hidden;padding:.3rem 0;margin:.8rem 0}.eq:target{background:var(--soft)}.katex{font-size:1.08em}.katex-display{margin:.3rem 0}
 .term{border-bottom:1px dashed var(--acc);cursor:help}
 #tip{position:absolute;z-index:9;max-width:min(26rem,92vw);padding:.7rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);box-shadow:0 6px 24px #0003;font-size:.88rem;line-height:1.65}#tip b{color:var(--acc)}#tip i{font-style:normal;color:var(--mut);margin-left:.5em}#tip p{margin:.2rem 0 0}
@@ -37,6 +38,7 @@ dialog{border:0;padding:0;max-width:96vw;max-height:96vh;background:#fff;cursor:
 .lesson summary{font-weight:600;padding:.2rem 0}.lesson .lb>section{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line)}.lesson h5{font-size:1.06em}.lesson .back{margin-top:1.2rem;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:.3rem .9rem}.lesson .stage{background:var(--bg);border-radius:6px;padding:.8rem 1rem}#tip .more{color:var(--acc);font-size:.92em}
 .stage{margin-top:.6rem}.stage label{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;margin:.3rem 0}.stage input[type=range]{flex:1;min-width:10rem;accent-color:var(--acc)}.stage output{font-variant-numeric:tabular-nums;min-width:4rem}.stage svg{display:block;max-width:100%;height:auto}
 pre{overflow:auto;background:var(--n-derive);padding:.8rem;border-radius:6px;font-size:.85em}code{font-family:Consolas,Menlo,monospace;font-size:.92em}
+.pair p{overflow-wrap:anywhere}
 .references{font-size:.82em;line-height:1.6;overflow-wrap:anywhere}
 @media(max-width:1000px){#menu{display:block}#toc{display:none;background:var(--bg);z-index:4;width:min(20rem,85vw);border-right:1px solid var(--line)}#toc.open{display:block}main{margin-left:0;padding:1rem 1.1rem 5rem}.pno{display:none}}
 @media(max-width:700px){body{font-size:16px}.bar{flex-wrap:wrap}.bt{display:none}[data-lang=both] .pair{display:block}.pair .en{border-left:2px solid var(--line);padding-left:.8rem}}

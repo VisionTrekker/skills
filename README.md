@@ -6,7 +6,7 @@
 
 | Skill | 用途 |
 | --- | --- |
-| [paper-translation-explainer](skills/paper-translation-explainer/SKILL.md) | 将英文论文或技术报告翻译为中文学术讲解 Markdown，保留公式、表格、引用和图件 |
+| [paper-translation-explainer](skills/paper-translation-explainer/SKILL.md) | 将英文论文全文翻译成中文，并为基础薄弱的读者逐步讲解知识点和公式推导，生成可交互的离线 HTML 和 Markdown |
 | [agy-delegate](skills/agy-delegate/SKILL.md) | 把编码实现任务派给 Antigravity CLI（agy），并由主会话验收 |
 | [windows-remote-ops](skills/windows-remote-ops/SKILL.md) | PowerShell 安全操作，Windows 与 Linux 之间的 SSH 命令和文件同步 |
 | [feishu-table-format](skills/feishu-table-format/SKILL.md) | 用 lark-cli 写飞书文档表格时统一对齐并回读核对 |

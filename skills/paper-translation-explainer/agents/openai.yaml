@@ -1,3 +1,3 @@
 interface:
   display_name: "Paper Translation Explainer"
-  short_description: "Help with Paper Translation Explainer tasks"
+  short_description: "把英文论文译成中文，并为基础薄弱的读者讲清概念和公式"

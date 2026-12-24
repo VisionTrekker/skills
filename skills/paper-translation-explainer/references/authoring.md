@@ -1,49 +1,51 @@
-# 源稿格式
+# Source file format
 
-`paper.md` 是 UTF-8 文本：开头信息 + 普通 Markdown + `:::` 块。块不能嵌套，块内用单独一行 `---` 分隔各部分。
+`paper.md` is UTF-8 text: front matter + ordinary Markdown + `:::` blocks. Blocks cannot be nested; inside a block, a line containing only `---` separates its parts.
 
-## 开头信息
+The build script matches some Chinese strings literally (figure and table references such as “图 2”, the lesson heading “常见疑问”, the marker “待核对”). Write them exactly as shown here.
+
+## Front matter
 
 ```
 ---
-title: 英文原题
+title: original English title
 title_zh: 中文题目
-authors: 作者
-venue: 发表处、年份、DOI
-version: 底本，如 arXiv:xxxx.xxxxxv2
+authors: authors
+venue: venue, year, DOI
+version: base version, e.g. arXiv:xxxx.xxxxxv2
 scope: 摘要至结论，参考文献保留原文
-license: 论文许可证，未知就写未知
+license: the paper's licence; write 未知 if unknown
 ---
 ```
 
-`title`、`title_zh`、`scope` 必填。
+`title`, `title_zh` and `scope` are required. The values are shown on the page, so write descriptive ones in Chinese.
 
-## 普通内容
+## Ordinary content
 
-- 标题写 `## 1 引言 | Introduction`，竖线后是原文标题。论文的一级章节用 `##`，依次递减。
-- 支持段落、`-` 和 `1.` 单层列表、表格、`**粗体**`、`*斜体*`、链接、图片、行内代码和代码块。
-- 行内公式 `$...$`，独立公式 `$$...$$`。论文有编号的加 `\tag{14}`，没有的不加。独立公式前后各空一行。表格里的竖线写 `\|`，公式里用 `\mid` 或 `\lVert`。
-- 写“式（14）”“图 2”“表 IV”会自动变成可预览的链接。
+- Write headings as `## 1 引言 | Introduction`, with the original heading after the vertical bar. Use `##` for the paper's top-level sections and go down one level at a time.
+- Supported: paragraphs, single-level `-` and `1.` lists, tables, `**bold**`, `*italic*`, links, images, inline code and code blocks.
+- Inline formulas use `$...$`, display formulas `$$...$$`. Add `\tag{14}` where the paper numbers the formula, and nothing where it does not. Leave a blank line before and after a display formula. Write a vertical bar in a table as `\|`; in formulas use `\mid` or `\lVert`.
+- “式（14）”, “图 2” and “表 IV” automatically become links with a preview.
 
-## 块
+## Blocks
 
-| 块 | 写法 |
+| Block | How to write it |
 |:--|:--|
-| `pair` | `原文 --- 译文`，一段一个。可加 `p=3` 记录原文页码。两边都要写独立公式；`\tag` 两边相同 |
-| `explain` / `primer` / `example` / `doubt` | 讲解 / 前置知识 / 数值例子 / 存疑与译注。块名后写小标题 |
-| `lesson` | 基础课，属性 `id=译名`（须在术语表中，多个用逗号分隔，第一个用作链接名），块名后写标题。各部分用 `---` 分隔：第一部分是始终可见的开头，其余每部分第一行是小标题，其中一节以“常见疑问”开头。点击正文里的该术语会跳到这里，也可以写 `[文字](#lesson-译名)` 链接 |
-| `symbols` | 每行 `- $H$ \| 含义 \| 形状或单位` |
-| `derive` | 各步用 `---` 分隔，每步第一行是小标题 |
-| `check` | `问题 --- 答案` |
-| `figure` | `英文图注 --- 中文图注 --- 怎么看`，属性 `id="图 2" src=figs/a.png` |
-| `table` | `英文表题 --- 中文表题 --- 表格 --- 怎么看`，属性 `id="表 II"` |
-| `demo` | `文字说明 --- HTML` |
-| `glossary` | 每行 `- 译名 \| 英文 \| 解释`，放在最前。别名写成 `退化 / 退化场景`。正文自动加悬停解释 |
-| `references` | 原文文献列表，每条一段 |
+| `pair` | `original --- translation`, one per paragraph. Optional `p=3` records the original page. Write display formulas on both sides, with the same `\tag` |
+| `explain` / `primer` / `example` / `doubt` | Explanation / prerequisite knowledge / numerical example / doubts and translator's notes. A short title follows the block name |
+| `lesson` | Foundation lesson. Attribute `id=译名` (must be a translated term in the glossary; separate several with commas, the first is used as the link name), with the title after the block name. Parts are separated by `---`: the first is the always-visible opening; each remaining part starts with a line that is its subheading, and one of them must start with “常见疑问”. Clicking the term in the text jumps here; `[text](#lesson-译名)` also links to it |
+| `symbols` | One per line: `- $H$ \| meaning \| shape or unit` |
+| `derive` | Steps separated by `---`; the first line of each step is its subheading |
+| `check` | `question --- answer` |
+| `figure` | `English caption --- Chinese caption --- how to read it`, attributes `id="图 2" src=figs/a.png` |
+| `table` | `English caption --- Chinese caption --- table --- how to read it`, attribute `id="表 II"` |
+| `demo` | `text description --- HTML` |
+| `glossary` | One per line: `- 译名 \| English \| explanation`; put this block first. Write aliases as `退化 / 退化场景`. Hover explanations are added to the text automatically |
+| `references` | The original reference list, one paragraph per entry |
 
-讲某个公式的块要写 `eq=14`（多个写 `eq=14,15`），脚本据此检查有没有公式漏讲。
+A block that explains a formula must carry `eq=14` (several: `eq=14,15`); the script uses it to find formulas left unexplained.
 
-例子：
+Example:
 
 ```
 ::: pair p=2
@@ -70,9 +72,9 @@ $$ x^+ = x + K(z - Hx) \tag{1} $$
 :::
 ```
 
-## 交互演示
+## Interactive demos
 
-HTML 部分用原生元素和一段脚本，不引用外部资源。脚本先取得自己的容器，变量放在函数内：
+The HTML part uses native elements and one script, with no external resources. The script first gets its own container and keeps its variables inside a function:
 
 ```
 ::: demo 增益如何影响结果
@@ -87,6 +89,6 @@ HTML 部分用原生元素和一段脚本，不引用外部资源。脚本先取
 :::
 ```
 
-基础课里的演示写成 ` ```demo ` 代码块，内容同上，容器同样用 `.closest(".demo")` 取得。
+Inside a lesson, write a demo as a ` ```demo ` code block containing the same kind of HTML; get the container with `.closest(".demo")` in the same way.
 
-画图用内联 SVG，颜色用页面变量 `var(--fg)`、`var(--mut)`、`var(--acc)`、`var(--line)`，深色模式会自动适配。
+Draw with inline SVG and take colours from the page variables `var(--fg)`, `var(--mut)`, `var(--acc)` and `var(--line)`, which adapt to dark mode automatically.

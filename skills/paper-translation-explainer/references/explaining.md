@@ -1,65 +1,67 @@
-# 怎么讲给基础薄弱的人
+# Explaining to readers with weak foundations
 
-讲解要让读者**自己推得出来、算得出来**，而不是把论文换句话再说一遍。检验方法：读者看完这一块，能否回答“为什么要这样做”和“换个条件会怎样”。
+An explanation should let the reader **derive it and calculate it themselves**, not restate the paper in other words. The test: after reading the block, can the reader answer “why do it this way” and “what happens if a condition changes”?
 
-## 基础课
+Write all explanations in Chinese.
 
-“雅可比矩阵表示状态动一点、测量变多少”是定义，不是讲解。读者看完仍会问：它怎么算？为什么是矩阵？论文里那一行数从哪来？基础课（`lesson`）要把这些问题答完。
+## Foundation lessons
 
-一节课沿着一条线走，从读者已会的东西走到论文里的那个式子，中间不跳：
+“The Jacobian matrix says how much the measurement changes when the state moves a little” is a definition, not an explanation. The reader will still ask: how is it calculated? Why is it a matrix? Where do the numbers in that row of the paper come from? A foundation lesson (`lesson`) must answer all of these.
 
-| 小节 | 写什么 |
+A lesson follows one line, from what the reader already knows to the expression in the paper, with no jumps:
+
+| Part | What to write |
 |:--|:--|
-| 开头（始终可见） | 两三句：论文在哪里要用它，学完能回答哪几个问题 |
-| 从会的开始 | 最简单的情形，一个变量、一个数。例：雅可比从 $y=x^2$ 的斜率讲起 |
-| 亲手算一遍 | 本领域的二维小例子，具体数字，每一步都写出来；再用真实变化核对结果 |
-| 推广到一般 | 从例子长出定义：为什么会变成向量、矩阵，每行每列各代表什么。关键性质给出证明，不只说“有个性质” |
-| 回到论文 | 用刚学的方法**推出论文里的那个式子**，再代入一组数，解释结果中每个数的含义 |
-| 什么时候会失灵 | 近似的边界、常见误用，配一个出错的数值例子 |
-| 常见疑问 | 一问一答，回答备课时列的问题，以及和相近概念的区别（雅可比与梯度、方差与协方差） |
+| Opening (always visible) | Two or three sentences: where the paper needs it, and which questions the reader can answer afterwards |
+| 从会的开始 (start from the familiar) | The simplest case: one variable, one number. Example: introduce the Jacobian from the slope of $y=x^2$ |
+| 亲手算一遍 (work it by hand) | A small two-dimensional example from this field with concrete numbers and every step written out; then check the result against the actual change |
+| 推广到一般 (generalise) | Grow the definition out of the example: why it becomes a vector or matrix, and what each row and column stands for. Prove key properties instead of just saying “there is a property” |
+| 回到论文 (back to the paper) | Use the method just learned to **derive the expression in the paper**, then substitute a set of numbers and explain what each number in the result means |
+| 什么时候会失灵 (when it fails) | Limits of the approximation and common misuses, with a numerical example that goes wrong |
+| 常见疑问 (common questions) | Question and answer: cover the questions listed during preparation, and the difference from similar concepts (Jacobian vs gradient, variance vs covariance) |
 
-小节可按内容合并或增减，“亲手算一遍、回到论文、常见疑问”必须有。能拖动观察的地方嵌入一个演示。每节课自成一体，用到别的基础课时给出链接。
+Parts may be merged, added or dropped to suit the content, but “亲手算一遍”, “回到论文” and “常见疑问” are mandatory. Embed a demo wherever dragging something helps the reader see it. Each lesson is self-contained; link to any other lesson it relies on.
 
-篇幅由问题决定，答完为止。基础课默认折叠，懂的人可以跳过，所以不必为了简短而省略步骤。
+The questions determine the length: stop when they are all answered. Lessons are collapsed by default and readers who know the topic can skip them, so do not omit steps for brevity.
 
-**完成标准**：把这节课单独拿给刚入门的人，他能换一组数字自己重算“亲手算一遍”，并能解释论文公式里对应的每一项。
+**Done when**: given this lesson alone, a beginner could redo “亲手算一遍” with different numbers and explain every corresponding term in the paper's formula.
 
-`primer` 用于一两段话就能讲清的场景铺垫，例如“一面墙能约束哪个方向”。不需要计算的术语写在 `glossary` 里即可。
+Use `primer` for scene-setting that takes only a paragraph or two, such as “which directions can a wall constrain”. Terms that need no calculation can simply go in the `glossary`.
 
-## 公式
+## Formulas
 
-每个带编号的公式按需要取用下列内容，核心公式要全部具备：
+Use the following for each numbered formula as needed; core formulas need all of them:
 
-| 内容 | 放在哪 | 要点 |
+| Content | Where | Key points |
 |:--|:--|:--|
-| 一句话 | `explain` | 不用符号，说清“输入什么、得到什么、为什么要算它” |
-| 符号表 | `symbols` | 每个符号都列，含形状或单位；同一符号前后含义不同时指出来 |
-| 逐步推导 | `derive` | 见下 |
-| 数值例子 | `example` | 用 2～3 维的小数字从头算到尾，读者能用纸笔复算 |
-| 极端情况 | `explain` 或 `check` | 某个量趋于 0 或无穷大时公式变成什么，是否合理 |
+| One sentence | `explain` | No symbols; say what goes in, what comes out, and why it is calculated |
+| Symbol table | `symbols` | List every symbol with its shape or unit; point out when the same symbol changes meaning |
+| Step-by-step derivation | `derive` | See below |
+| Numerical example | `example` | Small 2–3 dimensional numbers worked from start to finish, which the reader can redo with pen and paper |
+| Extreme cases | `explain` or `check` | What the formula becomes when a quantity tends to 0 or infinity, and whether that makes sense |
 
-只是定义或简单代入的公式，一句话加符号表就够。连续几个公式属于同一次推导时，合并讲，在 `eq=` 里列出全部编号。
+For a formula that is only a definition or a simple substitution, one sentence plus the symbol table is enough. When consecutive formulas belong to one derivation, explain them together and list all their numbers in `eq=`.
 
-**推导的每一步只做一件事**，写三样：这一步做了什么；用了哪条规则（写出名字，如“正交矩阵的逆等于转置”）；为什么允许这么做或为什么要这么做。论文写“易得、同理、代入可得”的地方，正是要展开的地方。推导结果必须与论文公式逐项一致；对不上时先查自己，仍对不上就用 `doubt` 写明差异。
+**Each derivation step does exactly one thing** and states three points: what the step does; which rule it uses (by name, e.g. “the inverse of an orthogonal matrix equals its transpose”); and why it is allowed or needed. Wherever the paper says “it is easy to see”, “similarly” or “substituting gives” is exactly where to expand. The result must match the paper's formula term by term. If it does not, check your own work first; if it still does not, describe the difference in a `doubt` block.
 
-近似要说清：丢掉了什么，什么时候丢掉它不要紧，什么时候会出错。
+Be explicit about approximations: what was dropped, when dropping it does not matter, and when it causes errors.
 
-## 图和表
+## Figures and tables
 
-图告诉读者从哪里看起、按什么顺序看、横纵轴和颜色代表什么、应该看到什么现象。表指出该比较哪两格、差多少、说明什么。两者都补一句**它不能说明什么**，例如只有首尾误差时，看不出中途是否漂移。
+For a figure, tell the reader where to start, in what order to look, what the axes and colours represent, and what they should see. For a table, say which two cells to compare, how much they differ, and what that shows. For both, add a sentence on **what it cannot show**; for example, with only start-to-end error, drift along the way is invisible.
 
-## 交互演示
+## Interactive demos
 
-只有“改变一个量，结果跟着变”能帮助理解时才做，静态图能讲清的就用图。一个演示讲一个道理，控件不超过三个，默认值就能看出现象。文字说明里写清“拖动什么、会看到什么、说明什么”，这样导出 Markdown 后依然读得懂。计算必须是真实公式，简化之处写明。
+Make one only when “change a quantity and watch the result change” aids understanding; if a static figure can explain it, use a figure. One demo makes one point, has at most three controls, and shows the effect at its default values. The text description says what to drag, what will be seen and what it shows, so it still makes sense after export to Markdown. The calculation must use the real formula; state any simplification.
 
-## 自测
+## Self-check
 
-每个方法小节结尾放一个 `check`，问理解而不问记忆：换个条件会怎样、某一步能否省略、这个结果能不能推出那个结论。
+End each method subsection with a `check` that tests understanding, not memory: what happens if a condition changes, whether a step can be omitted, whether one result implies a given conclusion.
 
-## 区分来源
+## Distinguishing sources
 
-讲解里分清三类话：论文明确说的；由公式或数据推得的；你的判断。后两类用“可以推出”“这里是译者的判断”点明。论文之间的矛盾、证据不足、没给出的参数，写进 `doubt`。
+Keep three kinds of statement apart: what the paper says explicitly; what follows from its formulas or data; and your own judgement. Mark the last two with “可以推出” (it follows that) and “这里是译者的判断” (this is the translator's judgement). Put contradictions between papers, insufficient evidence and missing parameters in `doubt` blocks.
 
-## 语言
+## Language
 
-短句，一句一个意思。首次使用的术语先解释再用。不说“显然、不难看出、众所周知”。讲解紧跟它解释的译文，通常不超过三四句；内容多时拆成推导或例子。
+Short sentences, one idea each. Explain a term before using it for the first time. Avoid “显然、不难看出、众所周知” (obviously, it is easy to see, as is well known). An explanation follows directly after the translated passage it explains and usually stays within three or four sentences; when there is more to say, split it into a derivation or example.

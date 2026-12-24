@@ -1,60 +1,60 @@
 ---
 name: agy-delegate
-description: 把编码实现类工作派给 Antigravity CLI（agy，Gemini 模型）执行，并由主会话验收。当项目规则要求写代码默认交给 agy，或用户提到 agy、Gemini 实现、派发任务、节省 Claude 额度，以及要改代码、批量修改、长时间构建或回放时使用。覆盖任务说明写法、调用命令、派发前后核对、额度用尽时的处理。
+description: Delegate implementation work to the Antigravity CLI (agy, Gemini models) and have the main session verify the result. Use when project rules say coding goes to agy by default, when the user mentions agy, Gemini 实现, 派发任务 or 节省 Claude 额度, or for code changes, bulk edits, and long builds or replays (改代码、批量修改、长时间构建或回放). Covers writing the task brief, the command to run, checks before and after delegation, and what to do when quota runs out.
 ---
 
-# 用 agy 派发实现任务
+# Delegating implementation to agy
 
-主会话负责方案和验收，agy 负责实现。这样分工是为了节省主会话的额度，所以主会话不要先把实现细节全部读一遍再派发，也不要在验收时重做一遍。
+The main session owns the plan and the verification; agy owns the implementation. The split exists to save the main session's quota, so do not read through all the implementation details before delegating, and do not redo the work while verifying.
 
-agy 看不到当前对话，也没有主会话的记忆。它读到的内容会发送给 Google 的模型服务。
+agy cannot see the current conversation and has none of the main session's memory. Whatever it reads is sent to Google's model service.
 
-## 1. 派发前
+## 1. Before delegating
 
-1. 从项目规则或项目资料中找到本项目的参数：agy 路径、工作目录、权限文件、操作指南、可改的仓库。找不到就先问用户，不要猜。
-2. 对可能被改的每个仓库执行 `git status --short`。有未提交改动时先存一份 `git diff`，否则事后分不清哪些是 agy 改的。
-3. 写下自己预期的关键设计、边界情况和测试点。看过实现之后再写，容易被它带着走。日常小改动写两三行即可。
+1. Find this project's parameters in the project rules or project docs: agy path, working directory, permissions file, operating guide, and which repositories may be changed. If they are missing, ask the user; do not guess.
+2. Run `git status --short` in every repository that might be changed. If there are uncommitted changes, save a `git diff` first; otherwise you cannot tell afterwards which changes are agy's.
+3. Write down the key design, edge cases and test points you expect. Written after seeing the implementation, they tend to follow it. Two or three lines are enough for small routine changes.
 
-## 2. 任务说明
+## 2. Task brief
 
-写进文件，避免 shell 引号问题。包含：
+Write it to a file to avoid shell quoting problems. Include:
 
-- **目标**：要解决的问题和现象。
-- **范围**：可改的仓库、目录和文件；写明其余保持不变。
-- **约束**：接口、坐标系、数据格式等不能变的约定。
-- **验收**：要跑的命令和通过标准，只列与改动相关的检查。
-- **必读**：操作指南的绝对路径，要求先读完。
-- **汇报**：每个文件改了什么、执行的命令和退出码、日志路径、没做成的事。
+- **Goal**: the problem to solve and its symptoms.
+- **Scope**: the repositories, directories and files that may change; state that everything else stays as is.
+- **Constraints**: conventions that must not change, such as interfaces, coordinate frames and data formats.
+- **Acceptance**: commands to run and the pass criteria, limited to checks relevant to the change.
+- **Required reading**: the absolute path of the operating guide, to be read in full first.
+- **Report**: what changed in each file, commands run and their exit codes, log paths, and anything not accomplished.
 
-说明目标和标准，不必规定每一步。涉及凭据时，写明只能使用、不能输出；只读任务写明“只读，禁止修改任何文件”。
+State goals and criteria; there is no need to prescribe every step. When credentials are involved, state that they may be used but never printed. For read-only tasks, state "read-only: do not modify any file".
 
-## 3. 调用
+## 3. Invocation
 
 ```bash
-# 工作目录须是放有钩子配置的目录，否则命令记录和拦截都不生效
-cd <agy 工作目录> && <agy 路径> --model <模型 ID> --mode accept-edits \
-  --settings <权限文件> --print-timeout 1800s -p "$(cat <任务说明文件>)" </dev/null
+# The working directory must be the one holding the hook configuration; otherwise neither command logging nor blocking takes effect
+cd <agy working directory> && <agy path> --model <model ID> --mode accept-edits \
+  --settings <permissions file> --print-timeout 1800s -p "$(cat <task brief file>)" </dev/null
 ```
 
-- 思考程度写在模型 ID 里（如 `gemini-helium-medium`），不另加 `--effort`。`agy models` 列出可用模型。
-- 只读任务用 `--mode plan`。
-- 耗时任务放后台并写日志，同时调大 `--print-timeout`。
-- 不接 `</dev/null` 时，agy 可能等待标准输入而卡住。
-- 有的权限配置下，任何一条命令未放行都会使整次运行没有输出。遇到空输出，先查权限和命令记录。
+- The thinking level is part of the model ID (e.g. `gemini-helium-medium`); do not add `--effort`. `agy models` lists the available models.
+- Use `--mode plan` for read-only tasks.
+- Run long tasks in the background with a log file, and raise `--print-timeout` to match.
+- Without `</dev/null`, agy may hang waiting on standard input.
+- Under some permission configurations, a single command that is not allowed leaves the whole run with no output. When output is empty, check permissions and the command log first.
 
-## 4. 验收
+## 4. Verification
 
-agy 的汇报是线索，不是证据。
+agy's report is a lead, not evidence.
 
-1. 核对 `git status`、`git log` 和命令记录：有没有越界修改，有没有执行 git 写操作。
-2. 逐处看 diff，与事先写下的预期对比。
-3. 查看原始日志和退出码。关键结论（精度、耗时、板端结果）由主会话抽查复核，不必重跑已经通过的全部测试。
-4. 有问题时，把具体文件、行号和现象写进新任务说明，再派一次。同一问题两轮仍未解决，就停止派发，由主会话分析原因。
+1. Check `git status`, `git log` and the command log for out-of-scope changes and for any git write operations.
+2. Read the diff change by change and compare it with the expectations you wrote down beforehand.
+3. Look at the raw logs and exit codes. The main session spot-checks key conclusions (accuracy, timing, on-device results); it need not rerun every test that already passed.
+4. If something is wrong, put the specific file, line number and symptom into a new task brief and delegate once more. If the same problem survives two rounds, stop delegating and have the main session analyse the cause.
 
-git 提交和推送由主会话按项目规则处理，不交给 agy。
+The main session handles git commits and pushes under the project rules; they are never handed to agy.
 
-## 5. 失败与额度
+## 5. Failures and quota
 
-- `agy usage` 查看额度。报 429 表示额度用尽，用同一份任务说明改派子代理：需要理解上下文或作判断的用 Sonnet（`model: sonnet`），步骤明确、容易核对的用 Haiku（`model: haiku`）。
-- 连接 Google 接口偶尔会中断几分钟，等一会儿重试一次，再考虑换方式。
-- 中途停止后，先核对工作区里已经留下的改动，再决定续做还是重来。
+- `agy usage` shows the quota. A 429 error means it is used up: give the same task brief to a subagent instead. Use Sonnet (`model: sonnet`) for work that needs context or judgement, and Haiku (`model: haiku`) for work with explicit steps that is easy to check.
+- The connection to Google's API occasionally drops for a few minutes. Wait a little and retry once before considering another route.
+- After a run stops midway, check what changes it left in the working tree before deciding whether to continue or start over.

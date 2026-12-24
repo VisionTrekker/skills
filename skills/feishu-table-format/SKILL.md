@@ -1,31 +1,31 @@
 ---
 name: feishu-table-format
-description: 用 lark-cli 写入或修改飞书云文档表格时，统一单元格对齐并回读核对。只要向飞书文档新增表格、修改表格内容、把带表格的 Markdown 写入飞书，或用户提到飞书表格对齐、居中、排版，就使用本技能。不用于飞书电子表格（sheets）和多维表格。
+description: Apply consistent cell alignment when writing or editing tables in Feishu/Lark cloud documents (飞书云文档) with lark-cli, then read back to verify. Use whenever adding a table to a Feishu doc, changing table content, writing Markdown that contains tables into Feishu, or when the user mentions 飞书表格对齐, 居中 or 排版. Not for Feishu spreadsheets (电子表格, sheets) or Bitable (多维表格).
 ---
 
-# 飞书文档表格排版
+# Feishu document table formatting
 
-Markdown 表格不能设置垂直对齐，所以先写入内容，再把表格换成带对齐属性的 XML。
+Markdown tables cannot set vertical alignment, so write the content first, then replace each table with XML that carries alignment attributes.
 
-## 对齐规则
+## Alignment rules
 
-- 所有单元格垂直居中，表头水平居中。
-- 正文按列统一，同一列不混用：
-  - 列中只要有一个单元格是句子（含句号，或超过约 12 个汉字、24 个英文字符），整列左对齐。
-  - 其余列（数值、单位、判定、短名称）整列水平居中。
+- Every cell is vertically centred; header cells are horizontally centred.
+- Body cells are aligned per column, never mixed within a column:
+  - If any cell in the column is a sentence (contains a full stop, or exceeds roughly 12 Chinese characters or 24 Latin characters), left-align the whole column.
+  - Centre every other column horizontally (numbers, units, verdicts, short names).
 
-## 步骤
+## Steps
 
-1. 用 `lark-cli docs +update --doc-format markdown` 写入。每条命令都显式带 `--profile`，避免写错账号。
-2. 取回各表的 XML，**保存一份修改前的副本**。
-3. 修改属性：
-   - `<th>`、`<td>` 加 `vertical-align="middle"`。
-   - 居中的单元格，段落写成 `<p align="center">`。左对齐是默认值，不写 `align`。
-4. 用 `block_replace` 整表替换。
-5. 回读核对：行数、列数和每个单元格的文字与副本一致，对齐已生效。左对齐的段落回读时不带 `align`，属于正常情况。
+1. Write the content with `lark-cli docs +update --doc-format markdown`. Pass `--profile` explicitly on every command so nothing is written to the wrong account.
+2. Fetch the XML of each table and **save a copy from before the change**.
+3. Change the attributes:
+   - Add `vertical-align="middle"` to `<th>` and `<td>`.
+   - In centred cells, write paragraphs as `<p align="center">`. Left is the default, so omit `align` there.
+4. Replace each whole table with `block_replace`.
+5. Read back and verify: row count, column count and the text of every cell match the saved copy, and the alignment took effect. Left-aligned paragraphs come back without `align`; that is normal.
 
-## 容易出错的地方
+## Pitfalls
 
-- 用正则匹配 `<th` 时会误中 `<thead>`，结果多出一行空表头。用 `<th(?=[\s>])`，或用 XML 解析器处理。
-- 替换后块 ID 可能变化，后续操作前重新获取。
-- 只替换需要调整的表，不要重写整篇文档，否则会丢失评论和他人的改动。
+- A regex matching `<th` also hits `<thead>` and produces an extra empty header row. Use `<th(?=[\s>])` or an XML parser.
+- Block IDs may change after a replacement; fetch them again before further operations.
+- Replace only the tables that need adjusting. Rewriting the whole document loses comments and other people's changes.

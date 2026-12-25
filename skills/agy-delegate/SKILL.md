@@ -1,6 +1,6 @@
 ---
 name: agy-delegate
-description: Delegate implementation work to the Antigravity CLI (agy, Gemini models) and have the main session verify the result. Use when project rules say coding goes to agy by default, when the user mentions agy, Gemini 实现, 派发任务 or 节省 Claude 额度, or for code changes, bulk edits, and long builds or replays (改代码、批量修改、长时间构建或回放). Covers writing the task brief, the command to run, checks before and after delegation, and what to do when quota runs out.
+description: Delegate implementation work to the Antigravity CLI (agy, Gemini models) and have the main session verify the result. Use when project rules send coding work to agy (改代码、批量修改、长时间构建或回放), or when the user mentions agy, Gemini 实现, 派发任务 or 节省 Claude 额度. Not for projects that do not use agy. Covers writing the task brief, the command to run, checks before and after delegation, and what to do when quota runs out.
 ---
 
 # Delegating implementation to agy
